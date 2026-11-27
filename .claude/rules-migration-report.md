@@ -6,4 +6,4 @@
   - Stats script: `.claude/rules/stats-script.md`
   - README "Measured" rule: `.claude/rules/readme-measured.md`
   - "Check a change" procedure: `.claude/skills/check-change/SKILL.md`
-  - Left out: "Read README.md first" (README is product docs, read on demand). `AGENTS.md` stays in place for non-Claude agents; the `@AGENTS.md` import was removed from `CLAUDE.md` so the knowledge does not load twice.
+  - Left out: "Read README.md first" (README is product docs, read on demand). `AGENTS.md` stays in place for non-Claude agents as a pointer to these rules and the skill (its copy drifted and was removed); the `@AGENTS.md` import was removed from `CLAUDE.md` so the knowledge does not load twice.
