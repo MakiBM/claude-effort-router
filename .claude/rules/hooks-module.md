@@ -16,7 +16,6 @@ Hooks and their jobs:
 - `command.run` on `effort-router`: the `/effort-router` command (stats, start, unpause, disable, enable). Stats call `scripts/stats.py`; `start`, `disable` and `enable` write `$.store` keys that every session reads.
 
 Constraints:
-- No Node.js APIs in the module. All outside access goes through `$` (mods API): `$.model.complete`, `$.store`, `$.env`, `$.session`, `$.process`, `$.command`, `$.clock`, `$.plugin`.
-- Never block a step: any classifier error runs the step at `FALLBACK`.
-- Do not touch a step that is not on Opus, whose effort the user set by hand, or that is in an `ultrathink` turn.
-- Logs go to `~/.claude/effort-router/logs`, outside the plugin folder, so updates keep them; never into the repo. Append with `$.process.run` (`cat >>`), never read-then-write: `$.fs.read` stops at 4 MiB and would cut a long log.
+- Use only the `$` mods API (no Node.js APIs): `$.model.complete`, `$.store`, `$.env`, `$.session`, `$.process`, `$.command`, `$.clock`, `$.plugin`.
+- Route only Opus steps where routing is enabled, unpaused, and outside an `ultrathink` turn; fall back to `FALLBACK` on any classifier error without blocking.
+- Logs go to `~/.claude/effort-router/logs` (outside the plugin folder, so updates keep them). Append with `$.process.run` (`cat >>`), never read-then-write: `$.fs.read` stops at 4 MiB and would cut a long log.
